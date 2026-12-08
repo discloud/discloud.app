@@ -12,8 +12,8 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/lodash": "^4.17.27",
-    "@types/node": "^22",
+    "@types/lodash": "^4.17.28",
+    "@types/node": "^24",
     "@types/source-map-support": "^0.5.10",
     "@types/ws": "^8.18.2",
     "dotenv": "^18.0.10",
@@ -31,7 +31,7 @@
     "typedoc-plugin-mdn-links": "^5.1.1",
     "typedoc-plugin-rename-defaults": "^0.7.3",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.74.0",
+    "typescript-eslint": "^8.75.0",
     "unplugin-replace": "^0.9.1"
   }
 }
