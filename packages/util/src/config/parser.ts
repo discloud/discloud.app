@@ -1,5 +1,5 @@
 import { DiscloudConfigScopes } from "@discloudapp/api-types/v2";
-import type { IParser } from "./interfaces/comments/parser";
+import type { IDiscloudConfigDataParser } from "./interfaces/comments/parser";
 import type { ICommentRepository } from "./interfaces/comments/repository";
 
 const _arraySplitterCharacter = ",";
@@ -10,9 +10,9 @@ const _lineBreakSplitterRegExp = /\r?\n/g;
 const _trueAsText = "true";
 const _zero = 0;
 
-export default class ConfigParser implements IParser {
+export default class DiscloudConfigDataParser implements IDiscloudConfigDataParser {
   constructor(
-    protected readonly _commentRepository: ICommentRepository,
+    protected readonly _repository: ICommentRepository,
   ) { }
 
   parse<T>(content: string): T {
@@ -24,10 +24,10 @@ export default class ConfigParser implements IParser {
   }
 
   *#parseLines(lines: string[]) {
-    this._commentRepository.clear();
+    this._repository.clear();
 
     for (let i = _zero; i < lines.length; i++) {
-      const content = this._commentRepository.parse(i, lines[i].trimEnd());
+      const content = this._repository.parse(i, lines[i].trimEnd());
       if (content) yield content.split(_assignmentCharacter) as [string, string];
     }
   }
@@ -40,11 +40,11 @@ export default class ConfigParser implements IParser {
   #writeComments(lines: string[]): string[]
   #writeComments(content: string): string
   #writeComments(lines: string | string[]) {
-    if (!this._commentRepository.size) return lines;
+    if (!this._repository.size) return lines;
 
     if (!Array.isArray(lines)) return this.#writeComments(lines.split(_lineBreakSplitterRegExp));
 
-    for (const comment of this._commentRepository) {
+    for (const comment of this._repository) {
       if (comment.character !== _zero) {
         lines[comment.line] += comment.content;
         continue;
