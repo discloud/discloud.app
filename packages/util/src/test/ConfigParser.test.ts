@@ -1,12 +1,12 @@
 import { suite, test, type TestContext } from "node:test";
 import CommentRepository from "../config/comments/repository";
-import { type IParser } from "../config/interfaces/comments/parser";
+import { type IDiscloudConfigDataParser } from "../config/interfaces/comments/parser";
 import { type ICommentRepository } from "../config/interfaces/comments/repository";
-import ConfigParser from "../config/parser";
+import DiscloudConfigDataParser from "../config/parser";
 
 suite("Testing Discloud Config Parser", () => {
   const comments: ICommentRepository = new CommentRepository();
-  const parser: IParser = new ConfigParser(comments);
+  const parser: IDiscloudConfigDataParser = new DiscloudConfigDataParser(comments);
 
   const content = [
     "# first comment test",

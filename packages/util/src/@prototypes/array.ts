@@ -61,6 +61,7 @@ async function _mappedFromAsync<T, U>(
 Array.fromAsync ??= <T, U>(
   iterableOrArrayLike: AsyncIterable<T> | Iterable<T | PromiseLike<T>> | ArrayLike<T | PromiseLike<T>>,
   mapFn?: (value: Awaited<T>, index: number) => U,
+  thisArg?: any,
 ) => typeof mapFn === "function"
-    ? _mappedFromAsync(iterableOrArrayLike, mapFn)
+    ? _mappedFromAsync(iterableOrArrayLike, thisArg != null ? mapFn.bind(thisArg) : mapFn)
     : _fromAsync(iterableOrArrayLike);
