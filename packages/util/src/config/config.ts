@@ -1,25 +1,35 @@
 import { discloudConfigRequiredScopes } from "@discloudapp/api-types/v2";
 import { existsSync, type FSWatcher, readFileSync, type Stats, statSync, watch } from "fs";
-import { open, readFile, stat, writeFile } from "fs/promises";
+import { open, stat, writeFile } from "fs/promises";
 import { basename, dirname, extname, join } from "path";
 import { fromZodError } from "zod-validation-error";
 import { DiscloudConfigPredicate } from "./assertions";
 import CommentRepository from "./comments/repository";
 import { MissingMainError } from "./errors";
-import type { IParser } from "./interfaces/comments/parser";
+import type { FSDiscloudConfig } from "./fsconfig";
+import type { IDiscloudConfigDataParser } from "./interfaces/comments/parser";
 import type { ICommentRepository } from "./interfaces/comments/repository";
-import ConfigParser from "./parser";
+import DiscloudConfigDataParser from "./parser";
 import type { ParsedDiscloudConfigData } from "./types";
 
+const _emptyText = "";
 const _enconding = "utf8";
 
+type _ = FSDiscloudConfig
+
+/** @deprecated replaced by {@link FSDiscloudConfig} */
 export class DiscloudConfig implements Disposable {
   static readonly filename = "discloud.config";
 
   static async fromPath(path: string) {
     path = await this.#resolveConfigPath(path);
-    const content = await readFile(path, _enconding).catch(() => null);
-    return new DiscloudConfig(path, content!);
+    try {
+      const buffer = await _readFirstFileChunk(path);
+      const content = buffer.toString(_enconding);
+      return new DiscloudConfig(path, content);
+    } catch {
+      return new DiscloudConfig(path, _emptyText);
+    }
   }
 
   static async #resolveConfigPath(path: string) {
@@ -62,7 +72,7 @@ export class DiscloudConfig implements Disposable {
   }
 
   readonly #commentRepository: ICommentRepository = new CommentRepository();
-  readonly #parser: IParser = new ConfigParser(this.#commentRepository);
+  readonly #parser: IDiscloudConfigDataParser = new DiscloudConfigDataParser(this.#commentRepository);
   #data: ParsedDiscloudConfigData = {};
   #dir: string;
   declare protected _watcher?: FSWatcher;
