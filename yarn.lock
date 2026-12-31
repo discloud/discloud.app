@@ -2455,10 +2455,10 @@ typedoc-plugin-coverage@^4.0.3:
   resolved "https://registry.yarnpkg.com/typedoc-plugin-coverage/-/typedoc-plugin-coverage-4.0.3.tgz#24cb2730db122e45580237c515938477bef671dd"
   integrity sha512-baim3wyMkqpX7rBzL/6iZ7wzKJuSr9ffP16RHOsdTUNoHUZeXLIZHSUBtUhXmNHaUNRgfqdmKLBwyggbJjGdeQ==
 
-typedoc-plugin-markdown@^4.14.1:
-  version "4.14.1"
-  resolved "https://registry.yarnpkg.com/typedoc-plugin-markdown/-/typedoc-plugin-markdown-4.14.1.tgz#11df46473dc4c2e02609e1c16b99dbdbeb3fefb0"
-  integrity sha512-24XX0oqyBsjBIBNoSH4wbgQkouci/CmgmO1ZBSaVkrcflqXFL2PQ5zFOpkz+Ewow5xQ3q2You+wrcmilNepRKg==
+typedoc-plugin-markdown@^4.14.2:
+  version "4.14.2"
+  resolved "https://registry.yarnpkg.com/typedoc-plugin-markdown/-/typedoc-plugin-markdown-4.14.2.tgz#dbbeb0f611c04cf7c09ce94c64d804f33313ac93"
+  integrity sha512-noG7LyB7a9pv88DaGINvEg74wrc2SEMKntANgt8eI5siykGn+68YR5kb42Xflfd7eojNTTu6idPmPPdhV2IoIw==
 
 typedoc-plugin-mdn-links@^5.1.1:
   version "5.1.1"
